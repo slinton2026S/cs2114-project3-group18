@@ -207,4 +207,8 @@ public class RunMaze {
         );
         display.showPlayAgainButton();
     }
+    
+    /**
+     * Add a rewards system.
+     */
 }
