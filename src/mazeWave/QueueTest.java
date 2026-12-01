@@ -9,7 +9,9 @@ import java.util.NoSuchElementException;
  * @author
  * @version Nov 18, 2026
  */
-public class QueueTest extends student.TestCase {
+public class QueueTest
+    extends student.TestCase
+{
 
     private Queue<Integer> queue;
 
@@ -21,6 +23,7 @@ public class QueueTest extends student.TestCase {
         queue = new Queue<Integer>();
     }
 
+
     /**
      * Tests the constructor and isEmpty.
      */
@@ -29,6 +32,7 @@ public class QueueTest extends student.TestCase {
         assertTrue(queue.isEmpty());
         assertEquals(0, queue.size());
     }
+
 
     /**
      * Tests enqueue and size.
@@ -42,6 +46,7 @@ public class QueueTest extends student.TestCase {
         assertEquals(2, queue.size());
     }
 
+
     /**
      * Tests dequeue and FIFO ordering.
      */
@@ -49,7 +54,7 @@ public class QueueTest extends student.TestCase {
     {
         queue.enqueue(10);
         queue.enqueue(20);
-        
+
         queue.dequeue();
         assertEquals("Queue should have 1", 1, queue.size());
         queue.dequeue();
@@ -58,6 +63,7 @@ public class QueueTest extends student.TestCase {
         assertTrue(queue.isEmpty());
         assertEquals(0, queue.size());
     }
+
 
     /**
      * Tests dequeue on an empty queue.
@@ -79,6 +85,7 @@ public class QueueTest extends student.TestCase {
         assertTrue(exception instanceof NoSuchElementException);
     }
 
+
     /**
      * Tests peek without removing an element.
      */
@@ -89,6 +96,7 @@ public class QueueTest extends student.TestCase {
         assertEquals(1, queue.size());
         assertFalse(queue.isEmpty());
     }
+
 
     /**
      * Tests peek on an empty queue.
@@ -110,6 +118,7 @@ public class QueueTest extends student.TestCase {
         assertTrue(exception instanceof NoSuchElementException);
     }
 
+
     /**
      * Tests that the queue can be reused after becoming empty.
      */
@@ -122,9 +131,28 @@ public class QueueTest extends student.TestCase {
 
         assertFalse(queue.isEmpty());
     }
-    
-    
+
+
     /**
      * Check for the order of the queue
      */
+    public void testQueueOrder()
+    {
+        queue.enqueue(10);
+        queue.enqueue(20);
+        queue.enqueue(30);
+
+        assertEquals(10, (int)queue.peek());
+        assertEquals(3, queue.size());
+
+        assertEquals(10, (int)queue.dequeue());
+        assertEquals(20, (int)queue.dequeue());
+
+        assertEquals(30, (int)queue.peek());
+
+        assertEquals(30, (int)queue.dequeue());
+
+        assertTrue(queue.isEmpty());
+        assertEquals(0, queue.size());
+    }
 }

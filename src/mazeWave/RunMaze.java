@@ -10,7 +10,8 @@ import javax.swing.Timer;
  * @author sjlin
  * @version Nov 19, 2026
  */
-public class RunMaze {
+public class RunMaze
+{
 
     private StoreMaze maze;
     private StoreMaze solverMaze;
@@ -24,8 +25,10 @@ public class RunMaze {
     private int playerMoves;
 
     private boolean playerFinished;
+    private String rating;
 
-    public RunMaze() {
+    public RunMaze()
+    {
 
         display = new DisplayMaze(maze);
 
@@ -35,17 +38,21 @@ public class RunMaze {
         display.showInputScreen();
     }
 
-    public static void main(String[] args) {
+
+    public static void main(String[] args)
+    {
 
         SwingUtilities.invokeLater(() -> {
             new RunMaze();
         });
     }
 
+
     /**
      * Generates a new maze and starts the player phase.
      */
-    public void startMaze(int width, int height) {
+    public void startMaze(int width, int height)
+    {
 
         maze = new StoreMaze(width, height);
 
@@ -63,26 +70,29 @@ public class RunMaze {
         playerX = start[0];
         playerY = start[1];
 
-        playerMoves = 0;
+        setPlayerMoves(0);
         playerFinished = false;
 
         display.setPlayerPosition(playerX, playerY);
         display.showMazeScreen();
 
-        display.printsText(
-            "Your turn! Use WASD or arrow keys. Moves: 0"
-        );
+        display.printsText("Your turn! Use WASD or arrow keys. Moves: 0");
     }
+
 
     /**
      * Attempts to move the player.
      *
-     * @param dx horizontal movement
-     * @param dy vertical movement
+     * @param dx
+     *            horizontal movement
+     * @param dy
+     *            vertical movement
      */
-    public void movePlayer(int dx, int dy) {
+    public void movePlayer(int dx, int dy)
+    {
 
-        if (playerFinished || maze == null) {
+        if (playerFinished || maze == null)
+        {
             return;
         }
 
@@ -90,12 +100,14 @@ public class RunMaze {
         int nextY = playerY + dy;
 
         // Check boundaries.
-        if (!maze.inBounds(nextX, nextY)) {
+        if (!maze.inBounds(nextX, nextY))
+        {
             return;
         }
 
         // Prevent walking through walls.
-        if (maze.getCell(nextX, nextY) == StoreMaze.WALL) {
+        if (maze.getCell(nextX, nextY) == StoreMaze.WALL)
+        {
             return;
         }
 
@@ -103,34 +115,34 @@ public class RunMaze {
         playerX = nextX;
         playerY = nextY;
 
-        playerMoves++;
+        setPlayerMoves(getPlayerMoves() + 1);
 
         display.setPlayerPosition(playerX, playerY);
 
-        display.printsText(
-            "Your turn! Moves: " + playerMoves
-        );
+        display.printsText("Your turn! Moves: " + getPlayerMoves());
 
         // Check whether the player reached the finish.
         int[] finish = maze.getFinish();
 
-        if (playerX == finish[0] && playerY == finish[1]) {
+        if (playerX == finish[0] && playerY == finish[1])
+        {
 
             playerFinished = true;
 
             display.printsText(
-                "Maze completed! Your moves: " + playerMoves
-                + " | Now watching BFS..."
-            );
+                "Maze completed! Your moves: " + getPlayerMoves()
+                    + " | Now watching BFS...");
 
             startSolver();
         }
     }
 
+
     /**
      * Starts the BFS solver on a separate copy of the maze.
      */
-    private void startSolver() {
+    public void startSolver()
+    {
 
         // Preserve the original maze and create a clean copy.
         solverMaze = maze.copy();
@@ -146,17 +158,18 @@ public class RunMaze {
 
             display.printMaze();
 
-            if (!continuing) {
+            if (!continuing)
+            {
 
-                ((Timer) e.getSource()).stop();
+                ((Timer)e.getSource()).stop();
 
-                if (solve.solved()) {
+                if (solve.solved())
+                {
                     showResults();
                 }
-                else {
-                    display.printsText(
-                        "BFS could not find a solution."
-                    );
+                else
+                {
+                    display.printsText("BFS could not find a solution.");
                 }
             }
         });
@@ -164,34 +177,39 @@ public class RunMaze {
         timer.start();
     }
 
+
     /**
      * Compares the player's result with the optimal BFS result.
      */
-    private void showResults() {
+    public void showResults()
+    {
 
         int optimalMoves = solve.getMoveCount();
 
-        double efficiency = playerMoves == 0
+        double efficiency = getPlayerMoves() == 0
             ? 0.0
-            : (double) optimalMoves / playerMoves * 100.0;
+            : (double)optimalMoves / getPlayerMoves() * 100.0;
 
-        int extraMoves = playerMoves - optimalMoves;
+        int extraMoves = getPlayerMoves() - optimalMoves;
 
-        String rating;
-
-        if (extraMoves == 0) {
+        if (extraMoves == 0)
+        {
             rating = "Perfect! You found the optimal path!";
         }
-        else if (efficiency >= 90) {
+        else if (efficiency >= 90)
+        {
             rating = "Excellent!";
         }
-        else if (efficiency >= 75) {
+        else if (efficiency >= 75)
+        {
             rating = "Great job!";
         }
-        else if (efficiency >= 50) {
+        else if (efficiency >= 50)
+        {
             rating = "Not bad!";
         }
-        else {
+        else
+        {
             rating = "There's room for improvement!";
         }
 
@@ -199,15 +217,58 @@ public class RunMaze {
             String.format(
                 "%s Player: %d | Optimal: %d | Extra: %d | Efficiency: %.1f%%",
                 rating,
-                playerMoves,
+                getPlayerMoves(),
                 optimalMoves,
                 extraMoves,
-                efficiency
-            )
-        );
+                efficiency));
         display.showPlayAgainButton();
     }
-    
+
+
+    /**
+     * playermoves getter for testing
+     * 
+     * @return player moves
+     */
+    public int getPlayerMoves()
+    {
+        return playerMoves;
+    }
+
+
+    /**
+     * player moves setter for testing
+     * 
+     * @param playerMoves
+     *            moves player took
+     */
+    public void setPlayerMoves(int playerMoves)
+    {
+        this.playerMoves = playerMoves;
+    }
+
+
+    /**
+     * getter method for rating for testing.
+     * 
+     * @return rating string
+     */
+    public String getRating()
+    {
+        return rating;
+    }
+
+
+    /**
+     * Gets the optimal moves from solver for testing
+     * 
+     * @return optimal moves
+     */
+    public int getOptimalMoves()
+    {
+        return solve != null ? solve.getMoveCount() : 0;
+    }
+
     /**
      * Add a rewards system.
      */

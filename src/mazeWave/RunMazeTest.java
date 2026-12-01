@@ -80,8 +80,9 @@ public class RunMazeTest
 
 
     /**
-     * Tests the movePlayer method.
+     * Tests the movePlayer method exceptions.
      */
+    @Test
     public void testMovePlayer()
     {
         game.startMaze(50, 50);
@@ -98,4 +99,57 @@ public class RunMazeTest
         }
         assertNull(exception);
     }
+
+
+    /**
+     * Tests more of the movePlayer method.
+     */
+    @Test
+    public void testMovePlayer2()
+    {
+        //
+    }
+
+
+    /**
+     * Tests showResults method and startSolver.
+     */
+    @Test
+    public void testShowResults()
+    {
+        game.startMaze(30, 30);
+        game.startSolver();
+        game.showResults();
+        int optimal = game.getOptimalMoves();
+
+        game.setPlayerMoves(0); // test 0 case
+        game.showResults();
+        assertEquals("Perfect! You found the optimal path!", game.getRating());
+
+        //
+        game.setPlayerMoves(optimal); // test optimal
+        game.showResults();
+        assertEquals("Perfect! You found the optimal path!", game.getRating());
+
+        // efficiency >= 90
+        game.setPlayerMoves(optimal);
+        game.showResults();
+        assertEquals("Excellent!", game.getRating());
+
+        // efficiency >= 75
+        game.setPlayerMoves(optimal + 5);
+        game.showResults();
+        assertEquals("Great job!", game.getRating());
+
+        // efficiency >= 50
+        game.setPlayerMoves(optimal * 2);
+        game.showResults();
+        assertEquals("Not bad!", game.getRating());
+
+        // else
+        game.setPlayerMoves(optimal * 3);
+        game.showResults();
+        assertEquals("There's room for improvement!", game.getRating());
+    }
+
 }
