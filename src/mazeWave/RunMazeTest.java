@@ -118,13 +118,15 @@ public class RunMazeTest
     public void testShowResults()
     {
         game.startMaze(30, 30);
-        game.startSolver();
+        game.instantSolve();
         game.showResults();
         int optimal = game.getOptimalMoves();
 
+        assertTrue(optimal > 0);
+
         game.setPlayerMoves(0); // test 0 case
         game.showResults();
-        assertEquals("Perfect! You found the optimal path!", game.getRating());
+        assertEquals("There's room for improvement!", game.getRating());
 
         //
         game.setPlayerMoves(optimal); // test optimal
@@ -132,12 +134,12 @@ public class RunMazeTest
         assertEquals("Perfect! You found the optimal path!", game.getRating());
 
         // efficiency >= 90
-        game.setPlayerMoves(optimal);
+        game.setPlayerMoves((int)Math.ceil(optimal / 0.95));
         game.showResults();
         assertEquals("Excellent!", game.getRating());
 
         // efficiency >= 75
-        game.setPlayerMoves(optimal + 5);
+        game.setPlayerMoves((int)Math.ceil(optimal / 0.80));
         game.showResults();
         assertEquals("Great job!", game.getRating());
 
@@ -150,6 +152,44 @@ public class RunMazeTest
         game.setPlayerMoves(optimal * 3);
         game.showResults();
         assertEquals("There's room for improvement!", game.getRating());
+    }
+
+
+    /**
+     * Tests getoptimalmoves
+     */
+    @Test
+    public void testGetOptimalMoves()
+    {
+        //
+    }
+
+
+    /**
+     * Tests the startSolver method
+     */
+    @Test
+    public void testStartSolver()
+    {
+        game.startMaze(10, 10);
+        game.startSolver();
+
+        int maxWaitTimeMs = 3000;
+        int elapsed = 0;
+
+        while (game.getRating() == null && elapsed < maxWaitTimeMs)
+        {
+            try
+            {
+                Thread.sleep(50);
+            }
+            catch (InterruptedException e)
+            {
+                Thread.currentThread().interrupt();
+            }
+            elapsed += 50;
+        }
+        assertNotNull(game.getRating());
     }
 
 }

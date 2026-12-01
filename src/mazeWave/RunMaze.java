@@ -167,10 +167,6 @@ public class RunMaze
                 {
                     showResults();
                 }
-                else
-                {
-                    display.printsText("BFS could not find a solution.");
-                }
             }
         });
 
@@ -267,6 +263,20 @@ public class RunMaze
     public int getOptimalMoves()
     {
         return solve != null ? solve.getMoveCount() : 0;
+    }
+
+
+    /**
+     * another stupid method for testing.. no timer
+     */
+    public void instantSolve()
+    {
+        solverMaze = maze.copy();
+        solve = new Solver(solverMaze);
+        while (solve.move())
+        {
+            //
+        }
     }
 
     /**
