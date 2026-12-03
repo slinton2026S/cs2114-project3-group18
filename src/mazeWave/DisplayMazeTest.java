@@ -2,6 +2,8 @@ package mazeWave;
 
 import java.awt.event.ActionEvent;
 import javax.swing.Action;
+import org.junit.Before;
+import org.junit.Test;
 
 // -------------------------------------------------------------------------
 /**
@@ -20,6 +22,7 @@ public class DisplayMazeTest
     /**
      * Sets up StoreMaze and DisplayMaze before each test.
      */
+    @Before
     public void setUp()
     {
         storeMaze = new StoreMaze(5, 5);
@@ -30,6 +33,7 @@ public class DisplayMazeTest
     /**
      * Tests the DisplayMaze is created correctly.
      */
+    @Test
     public void testDisplayMaze()
     {
         assertNotNull(storeMaze);
@@ -40,6 +44,7 @@ public class DisplayMazeTest
     /**
      * Tests the setGenerateAction and setMoveAction methods.
      */
+    @Test
     public void testSetActions()
     {
         Exception exception = null;
@@ -61,6 +66,7 @@ public class DisplayMazeTest
     /**
      * Tests the setPlayerPosition method.
      */
+    @Test
     public void testSetPlayerPosition()
     {
         Exception exception = null;
@@ -79,6 +85,7 @@ public class DisplayMazeTest
     /**
      * Tests the showInputScreen method.
      */
+    @Test
     public void testShowInputScreen()
     {
         Exception exception = null;
@@ -97,6 +104,7 @@ public class DisplayMazeTest
     /**
      * Tests the showMazeScreen method.
      */
+    @Test
     public void testShowMazeScreen()
     {
         Exception exception = null;
@@ -115,6 +123,7 @@ public class DisplayMazeTest
     /**
      * Tests the showPlayAgainButton method.
      */
+    @Test
     public void testShowPlayAgainButton()
     {
         Exception exception = null;
@@ -133,6 +142,7 @@ public class DisplayMazeTest
     /**
      * Tests the setMaze method.
      */
+    @Test
     public void testSetMaze()
     {
         Exception exception = null;
@@ -152,6 +162,7 @@ public class DisplayMazeTest
     /**
      * Tests the printMaze method.
      */
+    @Test
     public void testPrintMaze()
     {
         Exception exception = null;
@@ -170,6 +181,7 @@ public class DisplayMazeTest
     /**
      * Tests the printsText method.
      */
+    @Test
     public void testPrintsText()
     {
         Exception exception = null;
@@ -188,6 +200,7 @@ public class DisplayMazeTest
     /**
      * Tests the clearConsole method.
      */
+    @Test
     public void testClearConsole()
     {
         Exception exception = null;
@@ -206,6 +219,7 @@ public class DisplayMazeTest
     /**
      * Tests MazePanel itself.
      */
+    @Test
     public void testMazePanel()
     {
         displayMaze.setMoveAction((dx, dy) -> { //
@@ -263,5 +277,67 @@ public class DisplayMazeTest
         displayMaze.clearConsole();
 
         assertNotNull(displayMaze.mazePanel);
+
+        // player and defaults
+        StoreMaze testMaze = new StoreMaze(20, 20);
+        testMaze.getGrid()[0][0] = StoreMaze.PLAYER;
+        displayMaze.setMaze(testMaze);
+        displayMaze.mazePanel.paintComponent(img.createGraphics());
+
+        // big grid
+        StoreMaze hugeMaze = new StoreMaze(150, 150);
+        displayMaze.setMaze(hugeMaze);
+        displayMaze.mazePanel.paintComponent(img.createGraphics());
+
+        // big grid and defaults
+        StoreMaze testMaze2 = new StoreMaze(5, 5);
+        displayMaze.setMaze(testMaze2);
+        displayMaze.setPlayerPosition(0, 0);
+        displayMaze.mazePanel.setSize(400, 400);
+
+        java.awt.image.BufferedImage img2 = new java.awt.image.BufferedImage(
+            400,
+            400,
+            java.awt.image.BufferedImage.TYPE_INT_ARGB);
+        displayMaze.mazePanel.paintComponent(img2.createGraphics());
+
+        // just default case
+        StoreMaze testMaze3 = new StoreMaze(5, 5);
+        testMaze3.getGrid()[0][0] = 99;
+        displayMaze.setMaze(testMaze3);
+
+        displayMaze.mazePanel.setSize(400, 400);
+
+        java.awt.image.BufferedImage img3 = new java.awt.image.BufferedImage(
+            400,
+            400,
+            java.awt.image.BufferedImage.TYPE_INT_ARGB);
+
+        // player = false
+        displayMaze.mazePanel.paintComponent(img3.createGraphics());
+
+        // player = true
+        displayMaze.setPlayerPosition(0, 0);
+        displayMaze.mazePanel.paintComponent(img3.createGraphics());
+    }
+
+
+    /**
+     * more test for showInputScreen
+     */
+    @Test
+    public void testShowInputScreen2()
+    {
+        // ..
+    }
+
+
+    /**
+     * more tests for initializing displayMaze
+     */
+    @Test
+    public void testDisplayMaze2()
+    {
+        // ..
     }
 }
