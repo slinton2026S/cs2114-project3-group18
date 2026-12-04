@@ -20,7 +20,7 @@ DisplayMaze: Sophie - I wrote all the methods and reviewed what I wrote after go
 
 DisplayMazeTest: Sophie - I wrote all the tests in the DisplayMazeTest class. I also went back and added tests for possible exceptions. I added more tests for the display with the JFrame to increase coverage.
 
-Queue: Oliver - 
+Queue: Oliver - I added the queue class, which has all methods needed for the Solver class, which is its main use.
 
 QueueTest: Oliver -
 Sophie - I wrote the tests for the queue's order.
@@ -29,7 +29,7 @@ RunMaze: Sophie - I wrote all the methods and fields for RunMaze. I figured out 
 
 RunMazeTest: Sophie - I wrote all the test methods in RunMazeTest. I used GenAI to help me figure out how to test a scanner with user input, since I wasn't sure how to effectively cover those tests completely. I updated the tests to cover the new methods after implementing the Jframe. Added test for output messages and the new efficiency field. Added previously missed tests for solver and results. I added tests for the points and coin system.
 
-Solver: Oliver - 
+Solver: Oliver - I wrote the solver class using the BFS algorithm. This uses a queue to track unvisited tiles, and also marks tiles that it has explored as "visited". This allows the solver to spread out in all directions at the same time throughout the maze until it eventually finds the finish line
 
 SolverTest: Oliver -
 
