@@ -78,7 +78,7 @@ public class StoreMazeTest extends student.TestCase {
 
         try
         {
-            maze.getCell(5, 5);
+            maze.getCell(15, 15);
         }
         catch (Exception e)
         {

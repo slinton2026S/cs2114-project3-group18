@@ -24,9 +24,9 @@ public class DisplayMaze
     private JFrame frame;
     MazePanel mazePanel;
     private JLabel statusLabel;
-    private JTextField widthField;
-    private JTextField heightField;
-    private JButton generateButton;
+    JTextField widthField;
+    JTextField heightField;
+    JButton generateButton;
 
     /**
      * Initializes the maze window.
@@ -40,13 +40,10 @@ public class DisplayMaze
         mazePanel = new MazePanel();
         statusLabel = new JLabel("Maze Wave");
 
-        SwingUtilities.invokeLater(() -> {
+        javax.swing.SwingUtilities.invokeLater(() -> {
             frame = new JFrame("Maze Wave");
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
             frame.setLayout(new BorderLayout());
-
-            mazePanel = new MazePanel();
-            statusLabel = new JLabel("Maze Wave");
 
             frame.add(mazePanel, BorderLayout.CENTER);
             frame.add(statusLabel, BorderLayout.SOUTH);

@@ -300,5 +300,22 @@ public class RunMaze
             //
         }
     }
+    
+    public StoreMaze getMaze() {
+        return maze;
+    }
+
+    public int getPlayerX() {
+        return playerX;
+    }
+
+    public int getPlayerY() {
+        return playerY;
+    }
+
+    public void setPlayerPosition(int x, int y) {
+        this.playerX = x;
+        this.playerY = y;
+    }
 
 }

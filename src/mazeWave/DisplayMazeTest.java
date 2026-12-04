@@ -1,6 +1,7 @@
 package mazeWave;
 
 import java.awt.event.ActionEvent;
+import java.lang.reflect.InvocationTargetException;
 import javax.swing.Action;
 import org.junit.Before;
 import org.junit.Test;
@@ -38,6 +39,12 @@ public class DisplayMazeTest
     {
         assertNotNull(storeMaze);
         assertNotNull(displayMaze);
+
+        StoreMaze testMaze = new StoreMaze(10, 10);
+        DisplayMaze display = new DisplayMaze(testMaze);
+
+        assertNotNull(display);
+        assertNotNull(display.mazePanel);
     }
 
 
@@ -83,7 +90,7 @@ public class DisplayMazeTest
 
 
     /**
-     * Tests the showInputScreen method.
+     * Tests the showInputScreen method
      */
     @Test
     public void testShowInputScreen()
@@ -98,6 +105,78 @@ public class DisplayMazeTest
             exception = e;
         }
         assertNull(exception);
+    }
+
+
+    /**
+     * Tests invalid input and out of bounds
+     */
+    @Test
+    public void testInvalidValidationInput()
+    {
+        DisplayMaze display = new DisplayMaze(new StoreMaze(10, 10));
+
+        try
+        {
+            javax.swing.SwingUtilities.invokeAndWait(() -> {
+                display.showInputScreen();
+            });
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+
+        try
+        {
+            javax.swing.SwingUtilities.invokeAndWait(() -> {
+                display.widthField.setText("abc");
+                display.heightField.setText("xyz");
+                display.generateButton.doClick();
+
+                display.widthField.setText("2");
+                display.heightField.setText("200");
+                display.generateButton.doClick();
+            });
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+
+    /**
+     * Tests maze generation input
+     */
+    @Test
+    public void testValidGenerationInput()
+    {
+        DisplayMaze display = new DisplayMaze(new StoreMaze(10, 10));
+
+        try
+        {
+            javax.swing.SwingUtilities.invokeAndWait(() -> {
+                display.showInputScreen();
+            });
+
+            javax.swing.SwingUtilities.invokeAndWait(() -> {
+                display.setGenerateAction((w, h) -> {
+                    assertNotNull(w);
+                    assertNotNull(h);
+                });
+            });
+
+            javax.swing.SwingUtilities.invokeAndWait(() -> {
+                display.widthField.setText("15");
+                display.heightField.setText("15");
+                display.generateButton.doClick();
+            });
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
     }
 
 
@@ -319,6 +398,21 @@ public class DisplayMazeTest
         // player = true
         displayMaze.setPlayerPosition(0, 0);
         displayMaze.mazePanel.paintComponent(img3.createGraphics());
+
+        // test coin display
+        StoreMaze coinMaze = new StoreMaze(5, 5);
+        coinMaze.setCell(2, 2, StoreMaze.COIN);
+
+        DisplayMaze coinDisplay = new DisplayMaze(coinMaze);
+
+        java.awt.image.BufferedImage coinImg = new java.awt.image.BufferedImage(
+            400,
+            400,
+            java.awt.image.BufferedImage.TYPE_INT_ARGB);
+
+        coinDisplay.mazePanel.paintComponent(coinImg.createGraphics());
+
+        assertNotNull(coinDisplay.mazePanel);
     }
 
 

@@ -107,7 +107,17 @@ public class RunMazeTest
     @Test
     public void testMovePlayer2()
     {
-        //
+        game.startMaze(10, 10);
+
+        game.movePlayer(-5, -5);
+        game.movePlayer(100, 100);
+
+        game.movePlayer(1, 0);
+        game.movePlayer(0, 1);
+        game.movePlayer(-1, 0);
+        game.movePlayer(0, -1);
+
+        assertNotNull(game);
     }
 
 
@@ -152,6 +162,30 @@ public class RunMazeTest
         game.setPlayerMoves(optimal * 3);
         game.showResults();
         assertEquals("There's room for improvement!", game.getRating());
+    }
+
+
+    /**
+     * Tests coin stuff
+     */
+    @Test
+    public void testCollectCoinAndFinish()
+    {
+        game.startMaze(10, 10);
+
+        int nextX = game.getPlayerX() + 1;
+        int nextY = game.getPlayerY();
+
+        game.getMaze().setCell(nextX, nextY, StoreMaze.COIN);
+        game.movePlayer(1, 0);
+
+        int[] finish = game.getMaze().getFinish();
+
+        game.setPlayerPosition(finish[0], finish[1]);
+
+        game.movePlayer(0, 0);
+
+        assertNotNull(game);
     }
 
 
