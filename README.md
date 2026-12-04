@@ -38,5 +38,5 @@ Sophie - I added fields to store values for the coins and points sytem.
 
 StoreMazeTest: Oliver -
 
-### GenAI note
+## GenAI note
 GenAI was used to assist with things we didn't know like how to test certain methods, improving method design, and discovering a better way to display our idea for the maze in the console.
