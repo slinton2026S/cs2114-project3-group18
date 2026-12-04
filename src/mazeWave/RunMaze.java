@@ -26,6 +26,10 @@ public class RunMaze
 
     private boolean playerFinished;
     private String rating;
+    private int score = 0;
+
+    private int coinsCollected = 0;
+    private int totalCoinsInMaze = 0;
 
     public RunMaze()
     {
@@ -70,6 +74,7 @@ public class RunMaze
         playerX = start[0];
         playerY = start[1];
 
+        coinsCollected = 0;
         setPlayerMoves(0);
         playerFinished = false;
 
@@ -114,12 +119,20 @@ public class RunMaze
         // Update player position.
         playerX = nextX;
         playerY = nextY;
-
         setPlayerMoves(getPlayerMoves() + 1);
+        int currentMoves = getPlayerMoves();
 
+        String message = "Your turn! Moves: " + currentMoves;
+
+        // check for coin
+        if (maze.getCell(nextX, nextY) == StoreMaze.COIN)
+        {
+            coinsCollected++;
+            maze.setCell(nextX, nextY, StoreMaze.PATH);
+            message = "You got a coin! Total coins: " + coinsCollected;
+        }
         display.setPlayerPosition(playerX, playerY);
-
-        display.printsText("Your turn! Moves: " + getPlayerMoves());
+        display.printsText(message);
 
         // Check whether the player reached the finish.
         int[] finish = maze.getFinish();
@@ -181,6 +194,7 @@ public class RunMaze
     {
 
         int optimalMoves = solve.getMoveCount();
+        int playerMoves = getPlayerMoves();
 
         double efficiency = getPlayerMoves() == 0
             ? 0.0
@@ -188,6 +202,12 @@ public class RunMaze
 
         int extraMoves = getPlayerMoves() - optimalMoves;
 
+        int startScore = 1000;
+        int efficiencyBonus = (int)(efficiency * 10);
+        int coinBonus = coinsCollected * 100;
+        int penalty = extraMoves * 15;
+        score =
+            Math.max(100, startScore + efficiencyBonus + coinBonus - penalty);
         if (extraMoves == 0)
         {
             rating = "Perfect! You found the optimal path!";
@@ -211,12 +231,14 @@ public class RunMaze
 
         display.printsText(
             String.format(
-                "%s Player: %d | Optimal: %d | Extra: %d | Efficiency: %.1f%%",
-                rating,
-                getPlayerMoves(),
+                "Score: %d | Coins: %d | Player: %d | Optimal: %d | Extra: %d | Efficiency: %.1f%% — %s",
+                score,
+                coinsCollected,
+                playerMoves,
                 optimalMoves,
                 extraMoves,
-                efficiency));
+                efficiency,
+                rating));
         display.showPlayAgainButton();
     }
 
@@ -279,7 +301,4 @@ public class RunMaze
         }
     }
 
-    /**
-     * Add a rewards system.
-     */
 }

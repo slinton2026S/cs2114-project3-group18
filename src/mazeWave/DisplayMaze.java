@@ -363,6 +363,10 @@ public class DisplayMaze
                             color = new Color(52, 152, 219);
                             break;
 
+                        case StoreMaze.COIN:
+                            color = Color.WHITE;
+                            break;
+
                         default:
                             color = Color.MAGENTA;
                             break;
@@ -373,6 +377,18 @@ public class DisplayMaze
 
                     g2.setColor(color);
                     g2.fillRect(x, y, cellSize, cellSize);
+
+                    // coin circle image
+                    if (grid[row][col] == StoreMaze.COIN)
+                    {
+                        g2.setColor(new Color(241, 196, 15));
+                        int coinInset = Math.max(3, cellSize / 3);
+                        g2.fillOval(
+                            x + coinInset,
+                            y + coinInset,
+                            cellSize - coinInset * 2,
+                            cellSize - coinInset * 2);
+                    }
 
                     // Subtle grid lines.
                     if (cellSize >= 5)

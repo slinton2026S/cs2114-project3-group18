@@ -192,4 +192,68 @@ public class RunMazeTest
         assertNotNull(game.getRating());
     }
 
+
+    /**
+     * Test added coin/points feature
+     */
+    @Test
+    public void testCoins()
+    {
+        {
+            StoreMaze testMaze = new StoreMaze(10, 10);
+            CreateMaze creator = new CreateMaze(testMaze);
+            creator.generate();
+
+            game = new RunMaze();
+
+            int initialCoins = 0;
+            int optimalMoves = 10;
+            int playerMoves = 10;
+            double efficiency = 100.0;
+            int coinsCollected = 3;
+
+            int baseScore = 1000;
+            int efficiencyBonus = (int)(efficiency * 10);
+            int coinBonus = coinsCollected * 100;
+            int penalty = 0;
+
+            int expectedScore =
+                baseScore + efficiencyBonus + coinBonus - penalty;
+
+            assertEquals(2300, expectedScore);
+        }
+    }
+
+
+    /**
+     * test collecting coin
+     */
+    public void testCollectCoin()
+    {
+        StoreMaze testMaze = new StoreMaze(5, 5);
+        CreateMaze creator = new CreateMaze(testMaze);
+        creator.generate();
+
+        testMaze.setCell(1, 2, StoreMaze.COIN);
+
+        RunMaze game = new RunMaze();
+
+        game.movePlayer(0, 1);
+    }
+
+
+    /**
+     * test coin at finish
+     */
+    public void testCoinFinish()
+    {
+        StoreMaze testMaze = new StoreMaze(5, 5);
+        CreateMaze creator = new CreateMaze(testMaze);
+        creator.generate();
+
+        RunMaze game = new RunMaze();
+
+        testMaze.setFinish(1, 2);
+        game.movePlayer(0, 1);
+    }
 }

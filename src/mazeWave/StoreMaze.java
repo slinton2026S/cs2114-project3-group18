@@ -15,6 +15,7 @@ public class StoreMaze {
     public static final int VISITED = 4;   // explored by the solver
     public static final int SOLUTION = 5;  // on the shortest path
     public static final int PLAYER = 6;    // the player's character
+    public static final int COIN = 7;
 
     private final int width;
     private final int height;
